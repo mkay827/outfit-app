@@ -4,7 +4,249 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f0f0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" /><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f0f0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Outfit" />
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIk91dGZpdCBSb3N0ZXIiLCAic2hvcnRfbmFtZSI6ICJPdXRmaXQiLCAiZGVzY3JpcHRpb24iOiAiRGFpbHkgb3V0Zml0IHJvdGF0aW9uIiwgInN0YXJ0X3VybCI6ICIuIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwZjBmMGYiLCAidGhlbWVfY29sb3IiOiAiIzBmMGYwZiIsICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQU1BQUFBREFDQVlBQUFCUzNHd0hBQUFFelVsRVFWUjRuTzNjdjNFclpSVEc0V01QcVVjRk1GUkFDUlJBUkV3UnhGUnhZNG9nSnFJQVNxQUNoZ0kwTHNBRXpMVWxXNUsxMHE3T3QzcWZKMlFZZVdlLzg5dHZWMy91UXcxbXM5bThkQjhEeTlsdXR3L2R4N0NyOVdBTU8xVzlVZHo4RHh0NlRybDFERGY3WXdhZktXNFZ3dUoveE9CemphVkRXT3pGRFQ1eldpcUUyVi9VNExPa3VVTjRuUFBGREQ5TG0zdkdacW5KNE5OaGp0M2c2aDNBOE5ObGp0bTdLZ0REVDdkclovRGlBQXcvbzdobUZpOEt3UEF6bWt0bmNuSUFocDlSWFRLYmt3SXcvSXh1Nm95ZUhZRGhaeTJtek9wWkFSaCsxdWJjbWYwMEFNUFBXcDB6dTdOK0ZRTFc1bVFBcnY2czNXY3pmRFFBdzgrOU9EWExib0dJZGpBQVYzL3V6YkdadGdNUTdVTUFydjdjcTBPemJRY2cybDRBcnY3Y3UvY3piZ2NnMm1zQXJ2NmsySjExT3dEUkJFQzB4eXEzUCtUNU92TjJBS0lKZ0dnQ0lKb0FpUGJnQVpoa2RnQ2lDWUJvQWlDYUFJZ21BS0lKZ0dnQ0lKb0FpQ1lBb2dtQWFBSWdtZ0NJSmdDaUNZQm9BaUNhQUlqMlRmY0JNTFkvZi8veTRiLzkrUE92RFVleURMOEk0NkJEZy8vZVBZVGdGb2dQemhuK0tmL2Z5QVRBbnFsRHZmWUlCTUNyUzRkNXpSRUlnR2dDb0txdXY0cXZkUmNRQU5FRVFEUUJFRTBBUkJNQVZYWDlwN3ByL1ZSWUFFUVRBSzh1dllxdjllcGZKUURlbVRyTWF4NytLZ0Z3d0xsRHZmYmhyL0oxYUQ3aDl3Qnd4eUovRWZidDl6OTFId0pWOWUvZmYzUWZRdDR6Z09FZnh3aHJFUlhBQ0NlY2ZkMXJFaE5BOTRubXVNNjFpUWpBOEkrdmE0MGlBb0JqQkVBMEFSQk5BRVFUQU5FRVFEUUJFRTBBUkJNQTBTSUNHT0ZiaDV6V3RVWVJBVlNKWUdTZGF4TVRRSlVJUnRTOUpsRUJWUFdmY042TXNCWitFa20wdUIwQWRnbUFhQUlnV3VTL0N2SDA5TlI5Q0ZUVjgvTno5eUhrN1FDR2Z4d2pyRVZVQUNPY2NQWjFyMGxNQU4wbm11TTYxeVlpQU1NL3ZxNDFpZ2dBamhFQTBRUkFOQUVRVFFCRUV3RFJCRUEwQVJCTkFFU0xDR0NFYngxeVd0Y2FSUVJRSllLUmRhNU5UQUJWSWhoUjk1cEVCVkRWZjhKNU04SmFSUDRpYklRVHp4amlkZ0RZSlFDaUNZQm9rYzhBMy8zd1MvY2hVRlgvL1BWYjl5SGs3UUNHZnh3anJFVlVBQ09jY1BaMXIwbE1BTjBubXVNNjF5WWlBTU0vdnE0MWlnZ0FqaEVBMFFSQU5BRVFUUUJFRXdEUkJFQTBBUkJOQUVTTENHQ0VieDF5V3RjYVJRUlFKWUtSZGE1TlRBQlZJaGhSOTVwRUJWRFZmOEo1TThKYVBHdzJtNWZ1ZzRBdWNUc0E3QklBMFFSQU5BRVFUUUJFRXdEUkJFQTBBUkJOQUVRVEFORUVRRFFCRUUwQVJCTUEwUVJBTkFFUVRRQkVFd0RSQkVBMEFSQk5BRVFUQU5FZXQ5dnRRL2RCUUlmdGR2dGdCeUNhQUlnbUFLSUpnR2lQVmY4L0RIUWZDTnpTMTVtM0F4Qk5BRVI3RGNCdEVDbDJaOTBPUUxTOUFPd0MzTHYzTTI0SElOcUhBT3dDM0t0RHMyMEhJTnJCQU93QzNKdGpNMjBISU5yUkFPd0MzSXRUczN4eUJ4QUJhL2ZaRExzRkl0cW5BZGdGV0t0elp2ZXNIVUFFck0yNU0zdjJMWkFJV0lzcHN6cnBHVUFFakc3cWpFNStDQllCbzdwa05pOTZGMGdFak9iU21iejRiVkFSTUlwclp2R3F6d0ZFUUxkclovRHFEOEpFUUpjNVptL1c0ZDFzTmk5enZoNGNNdWRGZDlhdlF0Z05XTnJjTTdiWXdOb05tTk5TRjlmRnI5aEM0QnBMMzFYYzdKWkZDRXh4cTl2cG05K3pDNEZUYnYwYzJmclFLZ2FxZXQ4OEdlNWRHMUhjdDlIZUtmd1B3ZnRIRHR6RTZWQUFBQUFBU1VWT1JLNUNZSUk9IiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9wbmciLCAicHVycG9zZSI6ICJhbnkgbWFza2FibGUifSwgeyJzcmMiOiAiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFnQUFBQUlBQ0FZQUFBRDBlTlQ2QUFBUEdVbEVRVlI0bk8zY3Y1RWpSUi9INGRtcmM3Y1VBRVVFaEVBQVdOZ0VnVTBVMkFTQmpVVUFoRUFFRkFGc2JRQ0xjU1ZPdDdmU2ptYjY3M3lmeDM2cjNsWnZUZjgrNmhIM3NEQ2swK24wMG5zTkFDVThQVDA5OUY0RFgvTkg2Y1NBQi9oRUlQUmgweHN3N0FIdUl3cnFzOEVWR1BnQVpRbUM4bXhvQVFZK1FGdUNZRDhidUpHaER6QUdNYkNOVGJ1RG9ROHdOakd3bm8xNmg2RVBNQ2N4Y0p2TnVjTGdCemdHSWZBMm0zTEIwQWM0TmpId21ZMVlESDZBTkVJZ1BBQU1mb0JzeVNFUStjRU5mZ0F1SllaQTFBYzIrQUc0SlNrRUlqNm93US9BUFJKQzRFUHZCZFJtK0FOd3I0VFpjZGpDU2ZqakFWRGZVVzhERHZlaERINEFhamhhQ0J6cUZZRGhEMEF0UjVzeGg2aVpvLzFSQUJqYkVXNERwcjhCTVB3QmFPMElzMmZxQURqQ0h3Q0FPYzArZzZhOHdwaDkwd0U0bGhsZkNVeDNBMkQ0QXpDYUdXZlRWQUV3NHdZRGtHRzJHVFhGbGNWc213cEF0aGxlQ1F4L0EyRDRBekNiR1diWDBBRXd3d1lDd0Z0R24ySERCc0RvR3djQTd4bDVsZzBaQUNOdkdBRGNZOVNaTmx3QWpMcFJBTERWaUxOdHFBQVljWU1Bb0lUUlp0d3dBVERheGdCQWFTUE51aUVDWUtRTkFZQ2FScGw1M1FOZ2xJMEFnRlpHbUgxZEEyQ0VEUUNBSG5yUHdHNEIwUHVEQTBCdlBXZGhsd0F3L0FIZ2sxNHpzWGtBR1A0QThLVWVzN0ZwQUJqK0FQQzIxak95V1FBWS9nQndXOHRaMlNRQURIOEFXS2ZWek96Kzd3QUFBTzFWRHdEZi9nSGdQaTFtWjlVQU1Qd0JZSnZhTTdSYUFCaitBTEJQelZucU53QUFFS2hLQVBqMkR3QmwxSnFweFFQQThBZUFzbXJNMXFJQllQZ0RRQjJsWjZ6ZkFBQkFvR0lCNE5zL0FOUlZjdFlXQ1FEREh3RGFLRFZ6dlFJQWdFQzdBOEMzZndCb3E4VHNkUU1BQUlGMkJZQnYvd0RReDk0WnZEa0FESDhBNkd2UExQWUtBQUFDYlFvQTMvNEJZQXhiWjdJYkFBQUlkSGNBK1BZUEFHUFpNcHZkQUFCQW9Mc0N3TGQvQUJqVHZUUGFEUUFBQkZvZEFMNzlBOERZN3BuVmJnQUFJTkNxQVBEdEh3RG1zSFptdXdFQWdFQUNBQUFDdlJzQXJ2OEJZQzVyWnJjYkFBQUlkRE1BZlBzSGdEbTlOOFBkQUFCQUlBRUFBSUd1Qm9EcmZ3Q1kyNjFaN2dZQUFBSUpBQUFJOUdZQXVQNEhnR080TnRQZEFBQkFJQUVBQUlHK0NnRFgvd0J3TEcvTmRqY0FBQkJJQUFCQUlBRUFBSUcrQ0FEdi93SGdtRjdQZURjQUFCQklBQUJBSUFFQUFJSCtEd0R2L3dIZzJDNW52UnNBQUFna0FBQWdrQUFBZ0VBQ0FBQUNmVmdXUHdBRWdCVG5tZThHQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSU5DRGZ3TUFBUEs0QVFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFCOTdMd0NBZGY3OC9kZDMvemMvL1BSTGc1VndCQStuMCttbDl5SUErTnFhZ2Y4ZVFjQTFBZ0JnTUNVRy8ydENnTmNFQU1BZ2FneisxNFFBWjM0RUNEQ0FGc08vNWY4UDR4TUFBSjIxSHNvaWdHWHhDZ0NnbXhFR3NWY0N1ZHdBQUhRd3d2QmZsbkhXUVhzQ0FBQUNDUUNBeGtiNzFqM2FlbWhEQUFBME5PcXdIWFZkMUNNQUFCb1pmY2lPdmo3S0VnQUFFRWdBQURRd3k3ZnJXZGJKZmdJQUFBSUpBSURLWnZ0V1BkdDYyVVlBQUVBZ0FRQUFnUVFBQUFRU0FBQVZ6Zm8rZmRaMXM1NEFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ282SWVmZnVtOWhFMW1YVGZyQ1FBQUNDUUFBQ0NRQUFDQVFBSUFvTExaM3FmUHRsNjJFUUFBRUVnQUFEUXd5N2ZxV2RiSmZnSUFBQUlKQUlCR1J2OTJQZnI2S0VzQUFEUTA2cEFkZFYzVUl3QUFHaHR0Mkk2Mkh0b1FBQUFRU0FBQWREREt0KzVSMWtGN0Q2ZlQ2YVgzSWdDUy9mbjdyODMvUHcxKzNBQUFkTlo2R0J2K0xJc0FBQmhDcTZGcytIUG1GUURBWUdxOEVqRDRlVTBBQUF5cVJBZ1kvRndqQUFBbXNTWUlESHpXRWdBQUVNaVBBQUVnME1mZUM0QnJ2dm51eDk1TEFCcjc5KzgvZWk4aGhsY0FETVhRQjg3RVFGMENnQ0VZL01BMVFxQU92d0dnTzhNZnVNVVpVWWNBb0NzUE5yQ0dzNkk4QVVBM0htamdIczZNc2dRQVhYaVFnUzJjSGVVSUFKcnpBQU43T0VQS0VBQTA1Y0VGU25DVzdDY0FhTVlEQzVUa1RObEhBQUJBSUFGQUUwb2RxTUhac3AwQUFJQkFBZ0FBQWdrQXFuTkZCOVRrak5sR0FBQkFJQUVBQUlFRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFBQkJJQUFCQUlBRUFBSUVFQUFBRUVnQUFFRWdBQUVBZ0FRQUFnUVFBMWYzNzl4Kzlsd0FjbURObUd3RUFBSUVFQUFBRUVnQTA0WW9PcU1IWnNwMEFBSUJBQW9CbWxEcFFrak5sSHdGQVV4NVlvQVJueVg0Q2dPWTh1TUFlenBBeUJBQmRlSUNCTFp3ZDVRZ0F1dkVnQS9kd1pwUWxBT2pLQXcyczRhd29Ud0RRblFjYnVNVVpVY2ZENlhSNjZiMElPUHZtdXg5N0x3RVloTUZmbHdCZ1dHSUE4aGo2N1FnQUFBamtOd0FBRUVnQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFBQkJJQUFCQW9JKzlGd0RYUEQ0KzlsNEMwTmp6ODNQdkpjUVFBQXpGMElkc2wyZUFHS2hMQURBRWd4OTQ3WHd1Q0lFNi9BYUE3Z3gvNEJablJCMENnSzQ4Mk1BYXpvcnlCQURkZUtDQmV6Z3p5aElBZE9GQkJyWndkcFFqQUdqT0F3enM0UXdwUXdEUWxBY1hLTUZac3A4QW9Ca1BMRkNTTTJVZkFRQUFnUVFBVFNoMW9BWm55M1lDQUFBQ0NRQUFDQ1FBcU00VkhWQ1RNMlliQVFBQWdRUUFBQVFTQUFBUVNBQUFRQ0FCQUFDQkJBQUFCQklBQUJCSUFBQkFJQUVBQUlFRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFWUGY4L054N0NjQ0JPV08yRVFBQUVFZ0FBRUFnQVVBVHJ1aUFHcHd0MndrQUFBZ2tBR2hHcVFNbE9WUDJFUUEwNVlFRlNuQ1c3Q2NBYU02REMremhEQ2xEQU5DRkJ4all3dGxSamdDZ0d3OHljQTluUmxrQ2dLNDgwTUFhem9yeUJBRGRlYkNCVzV3UmRYenN2UUJZbHM4UCtPUGpZK2VWQUtNdytPc1NBQXpsOG9FWEE1REgwRzlIQURBc0J3RkFQWDREQUFDQkJBQUFCQklBQUJCSUFBQkFJQUVBQUlFRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBVHlUd0V6ckcrLy83bjNFb0RHL3ZucnQ5NUxpUEZ3T3AxZWVpOEN6Z3g5NEV3TTFDVUFHSUxCRDF3akJPcndHd0M2TS95Qlc1d1JkUWdBdXZKZ0EyczRLOG9UQUhUamdRYnU0Y3dvU3dEUWhRY1oyTUxaVVk0QW9Ea1BNTENITTZRTUFVQlRIbHlnQkdmSmZnS0Faanl3UUVuT2xIMEVBQUFFRWdBMG9kU0JHcHd0MndrQUFBZ2tBQUFna0FDZ09sZDBRRTNPbUcwRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFBQkJJQUFCQUlBRUFBSUVFQUFBRUVnQUFFRWdBQUVBZ0FRQUFnUVFBQUFRU0FBQVFTQUJRM1Q5Ly9kWjdDY0NCT1dPMkVRQUFFRWdBQUVBZ0FVQVRydWlBR3B3dDJ3a0FBQWdrQUdoR3FRTWxPVlAyRVFBMDVZRUZTbkNXN0NjQWFNNkRDK3poRENsREFOQ0ZCeGpZd3RsUmpnQ2dHdzh5Y0E5blJsa0NnSzQ4ME1BYXpvcnlCQURkZWJDQlc1d1JkVHljVHFlWDNvdUFzMisvLzduM0VvQkJHUHgxQ1FDR0pRWWdqNkhmamdBQWdFQitBd0FBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFBQkJJQUFCQUlBRUFBSUVFQUFBRUVnQUFFRWdBQUVBZ0FRQUFnUVFBQUFRU0FBQVFTQUFBUUNBQkFBQ0JCQUFBQkJJQUFCQklBQUJBSUFFQUFJRUVBQUFFRWdBQUVFZ0FBRUFnQVFBQWdRUUFBQVFTQUFBUVNBQUFRQ0FCQUFDQkJBQUFCQklBQUJCSUFBQkFJQUVBQUlFRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFBQkJJQUFCQUlBRUFBSUVFQUFBRUVnQUFFRWdBQUVBZ0FRQUFnUVFBQUFRU0FBQVFTQUFBUUNBQkFBQ0JCQUFBQkJJQUFCQklBQUJBSUFFQUFJRStQRDA5UGZSZUJBRFF6dFBUMDRNYkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQWZsdVhUZncvWWV5RUFRSDNubWU4R0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUVA4SGdCOENBc0N4WGM1Nk53QUFFRWdBQUVBZ0FRQUFnYjRJQUw4REFJQmplajNqM1FBQVFDQUJBQUNCQkFBQUJQb3FBUHdPQUFDTzVhM1o3Z1lBQUFJSkFBQUk5R1lBZUEwQUFNZHdiYWE3QVFDQVFBSUFBQUpkRFFDdkFRQmdicmRtdVJzQUFBZ2tBQUFnME0wQThCb0FBT2IwM2d4M0F3QUFnZDROQUxjQUFEQ1hOYlBiRFFBQUJCSUFBQkJvVlFCNERRQUFjMWc3czkwQUFFQ2cxUUhnRmdBQXhuYlBySFlEQUFDQjdnb0F0d0FBTUtaN1o3UWJBQUFJZEhjQXVBVUFnTEZzbWMxdUFBQWcwS1lBY0FzQUFHUFlPcFBkQUFCQW9NMEI0QllBQVByYU00dDMzUUNJQUFEb1krOE05Z29BQUFMdERnQzNBQURRVm9uWjZ3WUFBQUlWQ1FDM0FBRFFScW1aVyt3R1FBUUFRRjBsWjYxWEFBQVFxR2dBdUFVQWdEcEt6OWppTndBaUFBREtxakZicTd3Q0VBRUFVRWF0bWVvM0FBQVFxRm9BdUFVQWdIMXF6dEtxTndBaUFBQzJxVDFEcTc4Q0VBRUFjSjhXczlOdkFBQWdVSk1BY0FzQUFPdTBtcG5OYmdCRUFBRGMxbkpXTm4wRklBSUE0RzJ0WjJUejN3Q0lBQUQ0VW8vWjJPVkhnQ0lBQUQ3cE5STzcvVmNBSWdDQWREMW5ZZGYvREZBRUFKQ3E5d3pzL3U4QTlONEFBR2h0aE5uWFBRQ1daWXlOQUlBV1JwbDVRd1RBc295eklRQlF5MGl6YnBnQVdKYXhOZ1lBU2hwdHhnMFZBTXN5M2dZQndGNGp6cmJoQW1CWnh0d29BTmhpMUprMlpBQXN5N2diQmdCcmpUekxoZzJBWlJsNzR3RGdsdEZuMk5BQnNDempieUFBdkRiRDdCcCtnWmRPcDlOTDd6VUF3RFV6RFA2ejRXOEFMczIwc1FCa21XMUdUUlVBeXpMZkJnTndmRFBPcHVrV2ZNa3JBUUI2bW5Id24wMTNBM0JwNW8wSFlHNnp6NkNwQTJCWjV2OERBRENmSTh5ZTZUL0FKYThFQUtqcENJUC9iUG9iZ0V0SCtzTUFNSmFqelpoRGZaaExiZ01BS09Gb2cvL3NrQi9xa2hBQVlJdWpEdjZ6UTcwQ2VNdlIvNEFBbEpjd093Ny9BUys1RFFEZ2xvVEJmeGJ6UVM4SkFRQXVKUTMrczdnUGZFa0lBR1JMSFB4bnNSLzhraEFBeUpJOCtNL2lOK0NTRUFBNE5vUC9NeHR4aFJnQU9BWkQvMjAyNVIxQ0FHQk9Cdjl0TnVjT1lnQmdiSWIrZWpacUl6RUFNQVpEZnh1YlZvQVlBR2pMME4vUEJsWWdDQURLTXZETHM2RU5DQUtBK3hqNDlkbmdUa1FCd0NlR2ZSODJmVkFDQVRnS0EzNU0vd0gxZlZYMlJ0RFVUd0FBQUFCSlJVNUVya0pnZ2c9PSIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ==" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEzUlEQVR4nO3cv3ErZRTG4WMPqUcFMFRACRRAREwRxFRxY4ogJqIASqAChgI0LsAEzLUlW5K10q7Ot3qfJ2QYeWe/89tvV3/uQw1ms9m8dB8Dy9lutw/dx7Cr9WAMO1W9Udz8Dxt6Trl1DDf7YwafKW4VwuJ/xOBzjaVDWOzFDT5zWiqE2V/U4LOkuUN4nPPFDD9Lm3vGZqnJ4NNhjt3g6h3A8NNljtm7KgDDT7drZ/DiAAw/o7hmFi8KwPAzmktncnIAhp9RXTKbkwIw/Ixu6oyeHYDhZy2mzOpZARh+1ubcmf00AMPPWp0zu7N+FQLW5mQArv6s3WczfDQAw8+9ODXLboGIdjAAV3/uzbGZtgMQ7UMArv7cq0OzbQcg2l4Arv7cu/czbgcg2msArv6k2J11OwDRBEC0xyq3P+T5OvN2AKIJgGgCIJoAiPbgAZhkdgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIj2TfcBMLY/f//y4b/9+POvDUeyDL8I46BDg//ePYTgFogPzhn+Kf/fyATAnqlDvfYIBMCrS4d5zREIgGgCoKquv4qvdRcQANEEQDQBEE0ARBMAVXX9p7pr/VRYAEQTAK8uvYqv9epfJQDemTrMax7+KgFwwLlDvfbhr/J1aD7h9wBwxyJ/Efbt9z91HwJV9e/ff3QfQt4zgOEfxwhrERXACCecfd1rEhNA94nmuM61iQjA8I+va40iAoBjBEA0ARBNAEQTANEEQDQBEE0ARBMA0SICGOFbh5zWtUYRAVSJYGSdaxMTQJUIRtS9JlEBVPWfcN6MsBZ+Ekm0uB0AdgmAaAIgWuS/CvH09NR9CFTV8/Nz9yHk7QCGfxwjrEVUACOccPZ1r0lMAN0nmuM61yYiAMM/vq41iggAjhEA0QRANAEQTQBEEwDRBEA0ARBNAESLCGCEbx1yWtcaRQRQJYKRda5NTABVIhhR95pEBVDVf8J5M8JaRP4ibIQTzxjidgDYJQCiCYBokc8A3/3wS/chUFX//PVb9yHk7QCGfxwjrEVUACOccPZ1r0lMAN0nmuM61yYiAMM/vq41iggAjhEA0QRANAEQTQBEEwDRBEA0ARBNAESLCGCEbx1yWtcaRQRQJYKRda5NTABVIhhR95pEBVDVf8J5M8JaPGw2m5fug4AucTsA7BIA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEet9vtQ/dBQIftdvtgByCaAIgmAKIJgGiPVf8/DHQfCNzS15m3AxBNAER7DcBtECl2Z90OQLS9AOwC3Lv3M24HINqHAOwC3KtDs20HINrBAOwC3JtjM20HINrRAOwC3ItTs3xyBxABa/fZDLsFItqnAdgFWKtzZvesHUAErM25M3v2LZAIWIspszrpGUAEjG7qjE5+CBYBo7pkNi96F0gEjObSmbz4bVARMIprZvGqzwFEQLdrZ/DqD8JEQJc5Zm/W4d1sNi9zvh4cMudFd9avQtgNWNrcM7bYwNoNmNNSF9fFr9hC4BpL31Xc7JZFCExxq9vpm9+zC4FTbv0c2frQKgaqet88Ge5dG1Hct9HeKfwPwftHDtzE6VAAAAAASUVORK5CYII=" />
+  <title>Outfit</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+      --border: #2e2e2e; --text: #f0ede8; --muted: #6b6b6b;
+      --accent: #c8b89a; --accent-dim: rgba(200,184,154,0.12);
+      --navy: #2a3a5c; --black-col: #1c1c1c; --jeans: #2c4a7a;
+      --radius: 16px; --radius-sm: 10px;
+    }
+    html, body { height: 100%; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased; overflow: hidden; }
+    .app { height: 100dvh; display: flex; flex-direction: column; max-width: 430px; margin: 0 auto; }
+    .header { padding: 56px 24px 16px; display: flex; justify-content: space-between; align-items: flex-end; flex-shrink: 0; }
+    .header-left h1 { font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .header-left .date { font-size: 26px; font-weight: 300; letter-spacing: -0.02em; color: var(--text); margin-top: 2px; }
+    .streak-badge { display: flex; flex-direction: column; align-items: center; background: var(--accent-dim);
+      border: 1px solid rgba(200,184,154,0.2); border-radius: var(--radius-sm); padding: 8px 14px; }
+    .streak-badge .num { font-size: 22px; font-weight: 600; color: var(--accent); line-height: 1; }
+    .streak-badge .lbl { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); opacity: 0.7; margin-top: 2px; }
+    .today-card { margin: 0 16px; background: var(--surface); border-radius: var(--radius);
+      border: 1px solid var(--border); overflow: hidden; flex-shrink: 0; }
+    .today-label { padding: 14px 20px 0; font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); }
+    .outfit-display { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .outfit-item { display: flex; align-items: center; gap: 14px; }
+    .swatch { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.08); position: relative; overflow: hidden; }
+    .swatch.tartan, .mini-swatch.tartan { background-color: #8b3a3a; }
+    .swatch.tartan::before, .mini-swatch.tartan::before { content: '';position:absolute;inset:0;
+      background: repeating-linear-gradient(0deg,transparent,transparent 5px,rgba(255,255,255,0.18) 5px,rgba(255,255,255,0.18) 7px),
+      repeating-linear-gradient(90deg,transparent,transparent 5px,rgba(255,255,255,0.18) 5px,rgba(255,255,255,0.18) 7px); }
+    .swatch.jeans, .mini-swatch.jeans { background-color: #2c4a7a; }
+    .swatch.jeans::before, .mini-swatch.jeans::before { content:'';position:absolute;inset:0;
+      background: repeating-linear-gradient(-45deg,transparent,transparent 3px,rgba(255,255,255,0.07) 3px,rgba(255,255,255,0.07) 4px); }
+    .outfit-item-name { font-size: 17px; font-weight: 500; color: var(--text); letter-spacing: -0.01em; }
+    .outfit-item-cat { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .outfit-divider { height: 1px; background: var(--border); margin: 0 20px; }
+    .day-num-badge { margin: 0 20px 16px; display: flex; justify-content: flex-end; }
+    .day-num-badge span { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+    .history-section { flex: 1; overflow-y: auto; padding: 20px 16px 0; -webkit-overflow-scrolling: touch; }
+    .history-section::-webkit-scrollbar { display: none; }
+    .history-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px; padding: 0 4px; }
+    .history-list { display: flex; flex-direction: column; gap: 8px; }
+    .history-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+    .history-swatches { display: flex; gap: 5px; flex-shrink: 0; }
+    .mini-swatch { width: 20px; height: 20px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.07);
+      position: relative; overflow: hidden; }
+    .history-outfit { font-size: 14px; color: var(--text); }
+    .history-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .history-empty { text-align: center; padding: 24px 0; font-size: 13px; color: var(--muted); }
+    .progress-row { display: flex; gap: 4px; justify-content: center; padding: 12px 16px 4px; flex-shrink: 0; }
+    .pip { height: 3px; flex: 1; background: var(--border); border-radius: 2px; transition: background 0.3s; }
+    .pip.done { background: var(--accent); }
+    .pip.active { background: rgba(200,184,154,0.5); }
+    .bottom-bar { padding: 16px 16px max(20px, env(safe-area-inset-bottom)); flex-shrink: 0;
+      display: flex; flex-direction: column; gap: 10px; }
+    .btn-main { width: 100%; padding: 16px; background: var(--accent); color: #0f0f0f; border: none;
+      border-radius: var(--radius); font-size: 16px; font-weight: 600; cursor: pointer;
+      transition: opacity 0.15s; -webkit-tap-highlight-color: transparent; }
+    .btn-main:active { opacity: 0.85; }
+    .btn-main:disabled { background: var(--surface2); color: var(--muted); cursor: default; }
+    .btn-secondary { width: 100%; padding: 13px; background: transparent; color: var(--muted);
+      border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; font-weight: 500;
+      cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .btn-secondary:active { background: var(--surface2); }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="header-left">
+      <h1>Outfit</h1>
+      <div class="date" id="date-display"></div>
+    </div>
+    <div class="streak-badge">
+      <div class="num" id="streak-num">0</div>
+      <div class="lbl">day streak</div>
+    </div>
+  </div>
+
+  <div class="today-card">
+    <div class="today-label">Today's outfit</div>
+    <div class="outfit-display" id="outfit-display">
+      <div style="padding:12px 0;color:var(--muted);font-size:14px;text-align:center;">Tap below to get today's outfit</div>
+    </div>
+    <div class="outfit-divider"></div>
+    <div class="day-num-badge"><span id="cycle-label">—</span></div>
+  </div>
+
+  <div class="progress-row" id="progress-row"></div>
+
+  <div class="history-section">
+    <div class="history-label">Previous outfits</div>
+    <div class="history-list" id="history-list">
+      <div class="history-empty">No history yet</div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <button class="btn-main" id="btn-today">Get today's outfit</button>
+    <button class="btn-secondary" id="btn-reset">Reset cycle</button>
+  </div>
+</div>
+
+<script>
+  const BOTTOMS = [
+    { id: 'navy', label: 'Navy trousers', color: '#2a3a5c', cls: '' },
+    { id: 'black', label: 'Black trousers', color: '#282828', cls: '' },
+    { id: 'jeans', label: 'Jeans', color: '#2c4a7a', cls: 'jeans' },
+  ];
+  const SHIRTS = [
+    { id: 'white', label: 'White shirt', color: '#e8e4de', cls: '' },
+    { id: 'blue', label: 'Blue shirt', color: '#5b82b0', cls: '' },
+    { id: 'tartan', label: 'Tartan shirt', color: '#8b3a3a', cls: 'tartan' },
+  ];
+
+  function buildSequence() {
+    const all = [];
+    for (let b = 0; b < 3; b++)
+      for (let s = 0; s < 3; s++)
+        all.push({ b, s });
+    const seq = [all[0]];
+    const rem = all.slice(1);
+    while (rem.length) {
+      const last = seq[seq.length - 1];
+      let idx = rem.findIndex(c => c.b !== last.b && c.s !== last.s);
+      if (idx === -1) idx = rem.findIndex(c => c.b !== last.b || c.s !== last.s);
+      if (idx === -1) idx = 0;
+      seq.push(rem.splice(idx, 1)[0]);
+    }
+    return seq;
+  }
+  const SEQUENCE = buildSequence();
+
+  let state = (() => {
+    try { const r = localStorage.getItem('outfit_state'); if (r) return JSON.parse(r); } catch(e) {}
+    return { cyclePos: 0, history: [], lastDate: null };
+  })();
+  const save = () => localStorage.setItem('outfit_state', JSON.stringify(state));
+  const todayStr = () => new Date().toISOString().slice(0, 10);
+  const fmtDate = s => new Date(s + 'T12:00:00').toLocaleDateString('en-NZ', { weekday: 'short', month: 'short', day: 'numeric' });
+
+  function swatchHTML(item, big) {
+    const cls = big ? 'swatch' : 'mini-swatch';
+    return `<div class="${cls}${item.cls ? ' '+item.cls : ''}" style="background-color:${item.color}"></div>`;
+  }
+
+  function renderOutfitCard(bottom, shirt) {
+    const el = document.getElementById('outfit-display');
+    if (!bottom) { el.innerHTML = `<div style="padding:12px 0;color:var(--muted);font-size:14px;text-align:center;">Tap below to get today's outfit</div>`; return; }
+    el.innerHTML = `
+      <div class="outfit-item">${swatchHTML(shirt,true)}<div><div class="outfit-item-name">${shirt.label}</div><div class="outfit-item-cat">Shirt</div></div></div>
+      <div class="outfit-item">${swatchHTML(bottom,true)}<div><div class="outfit-item-name">${bottom.label}</div><div class="outfit-item-cat">Bottoms</div></div></div>`;
+  }
+
+  function renderHistory() {
+    const el = document.getElementById('history-list');
+    const items = state.history.slice(0, 20);
+    if (!items.length) { el.innerHTML = '<div class="history-empty">No history yet</div>'; return; }
+    el.innerHTML = items.map(i => `
+      <div class="history-item">
+        <div class="history-swatches">${swatchHTML(i.shirt,false)}${swatchHTML(i.bottom,false)}</div>
+        <div><div class="history-outfit">${i.shirt.label} + ${i.bottom.label}</div><div class="history-date">${fmtDate(i.date)}</div></div>
+      </div>`).join('');
+  }
+
+  function render() {
+    document.getElementById('date-display').textContent = new Date().toLocaleDateString('en-NZ', { weekday: 'long', day: 'numeric', month: 'long' });
+    document.getElementById('streak-num').textContent = state.history.length;
+    const alreadyToday = state.lastDate === todayStr();
+    const btn = document.getElementById('btn-today');
+    if (alreadyToday) {
+      const last = state.history[0];
+      renderOutfitCard(last.bottom, last.shirt);
+      btn.textContent = 'Already logged today ✓';
+      btn.disabled = true;
+    } else {
+      renderOutfitCard(null, null);
+      btn.textContent = "Get today's outfit";
+      btn.disabled = false;
+    }
+    const effectivePos = alreadyToday ? ((state.cyclePos - 1 + 9) % 9) : (state.cyclePos % 9);
+    document.getElementById('cycle-label').textContent = `Outfit ${effectivePos + 1} of 9`;
+    const row = document.getElementById('progress-row');
+    row.innerHTML = '';
+    for (let i = 0; i < 9; i++) {
+      const p = document.createElement('div'); p.className = 'pip';
+      if (i < effectivePos || (alreadyToday && i === effectivePos)) p.classList.add('done');
+      else if (!alreadyToday && i === effectivePos) p.classList.add('active');
+      row.appendChild(p);
+    }
+    renderHistory();
+  }
+
+  document.getElementById('btn-today').addEventListener('click', () => {
+    if (state.lastDate === todayStr()) return;
+    const combo = SEQUENCE[state.cyclePos % 9];
+    const bottom = BOTTOMS[combo.b], shirt = SHIRTS[combo.s];
+    state.history.unshift({ bottom, shirt, date: todayStr() });
+    state.lastDate = todayStr();
+    state.cyclePos++;
+    save(); render();
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    if (!confirm('Reset cycle? History will be kept.')) return;
+    state.cyclePos = 0; state.lastDate = null;
+    save(); render();
+  });
+
+  // Register inline service worker via blob
+  if ('serviceWorker' in navigator) {
+    const swCode = `
+      const CACHE='outfit-v2';
+      self.addEventListener('install',()=>self.skipWaiting());
+      self.addEventListener('activate',e=>{self.clients.claim();});
+      self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>new Response('')));});
+    `;
+    const blob = new Blob([swCode], {type:'application/javascript'});
+    const swUrl = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(swUrl).catch(()=>{});
+  }
+
+  render();
+</script>
+</body>
+</html>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Outfit" />
   <link rel="manifest" href="manifest.json" />
