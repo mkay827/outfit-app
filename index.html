@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Outfit" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Outfit</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --surface2: #242424;
+      --border: #2e2e2e;
+      --text: #f0ede8;
+      --muted: #6b6b6b;
+      --accent: #c8b89a;
+      --accent-dim: rgba(200,184,154,0.12);
+      --navy: #2a3a5c;
+      --black-col: #1c1c1c;
+      --jeans: #2c4a7a;
+      --white-shirt: #e8e4de;
+      --blue-shirt: #5b82b0;
+      --tartan: #8b3a3a;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .app {
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      max-width: 430px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ── Header ── */
+    .header {
+      padding: 56px 24px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+    .header-left h1 {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .header-left .date {
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .streak-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200,184,154,0.2);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+    }
+    .streak-badge .num { font-size: 22px; font-weight: 600; color: var(--accent); line-height: 1; }
+    .streak-badge .lbl { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); opacity: 0.7; margin-top: 2px; }
+
+    /* ── Today card ── */
+    .today-card {
+      margin: 0 16px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .today-label {
+      padding: 14px 20px 0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .outfit-display {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .outfit-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Tartan pattern */
+    .swatch.tartan {
+      background-color: var(--tartan);
+    }
+    .swatch.tartan::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 5px,
+        rgba(255,255,255,0.15) 5px,
+        rgba(255,255,255,0.15) 7px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 5px,
+        rgba(255,255,255,0.15) 5px,
+        rgba(255,255,255,0.15) 7px
+      );
+    }
+    /* Jeans texture */
+    .swatch.jeans {
+      background-color: var(--jeans);
+    }
+    .swatch.jeans::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 3px,
+        rgba(255,255,255,0.06) 3px,
+        rgba(255,255,255,0.06) 4px
+      );
+    }
+
+    .outfit-item-text {}
+    .outfit-item-name {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .outfit-item-cat {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .outfit-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 20px;
+    }
+    .day-num-badge {
+      margin: 0 20px 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .day-num-badge span {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── History ── */
+    .history-section {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .history-section::-webkit-scrollbar { display: none; }
+    .history-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+    .history-list { display: flex; flex-direction: column; gap: 8px; }
+    .history-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .history-swatches { display: flex; gap: 5px; flex-shrink: 0; }
+    .mini-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+      overflow: hidden;
+    }
+    .mini-swatch.tartan { background-color: var(--tartan); }
+    .mini-swatch.tartan::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,0.2) 3px,rgba(255,255,255,0.2) 4px),
+                  repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(255,255,255,0.2) 3px,rgba(255,255,255,0.2) 4px);
+    }
+    .mini-swatch.jeans { background-color: var(--jeans); }
+    .mini-swatch.jeans::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-45deg,transparent,transparent 2px,rgba(255,255,255,0.07) 2px,rgba(255,255,255,0.07) 3px);
+    }
+    .history-text { flex: 1; }
+    .history-outfit { font-size: 14px; color: var(--text); font-weight: 400; }
+    .history-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .history-empty {
+      text-align: center;
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── Bottom controls ── */
+    .bottom-bar {
+      padding: 16px 16px max(20px, env(safe-area-inset-bottom));
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-main {
+      width: 100%;
+      padding: 16px;
+      background: var(--accent);
+      color: #0f0f0f;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-main:active { opacity: 0.85; }
+    .btn-main:disabled {
+      background: var(--surface2);
+      color: var(--muted);
+      cursor: default;
+    }
+    .btn-secondary {
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-secondary:active { background: var(--surface2); }
+
+    /* ── Progress pip row ── */
+    .progress-row {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      padding: 0 16px 4px;
+      flex-shrink: 0;
+    }
+    .pip {
+      height: 3px;
+      flex: 1;
+      background: var(--border);
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+    .pip.done { background: var(--accent); }
+    .pip.active { background: rgba(200,184,154,0.5); }
+
+    /* ── Install banner ── */
+    .install-banner {
+      margin: 0 16px 12px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200,184,154,0.25);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .install-banner p { font-size: 13px; color: var(--accent); line-height: 1.4; flex: 1; }
+    .install-banner p span { display: block; font-size: 11px; opacity: 0.7; margin-top: 2px; }
+    .btn-install {
+      background: var(--accent);
+      color: #0f0f0f;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-dismiss {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 0 0 4px;
+      line-height: 1;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hidden { display: none !important; }
+
+    /* ── iOS install guide ── */
+    .ios-guide {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+    .ios-guide-card {
+      background: var(--surface);
+      margin: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 24px 20px 20px;
+    }
+    .ios-guide-card h3 { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .ios-guide-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+    .ios-steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .ios-step { display: flex; align-items: center; gap: 12px; }
+    .ios-step-num { width: 28px; height: 28px; background: var(--accent-dim); border: 1px solid rgba(200,184,154,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
+    .ios-step-text { font-size: 14px; color: var(--text); }
+    .ios-step-text em { color: var(--accent); font-style: normal; font-weight: 500; }
+    .btn-close-guide {
+      width: 100%; padding: 14px; background: var(--surface2); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius); font-size: 15px;
+      font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="header-left">
+      <h1>Outfit</h1>
+      <div class="date" id="date-display"></div>
+    </div>
+    <div class="streak-badge">
+      <div class="num" id="streak-num">0</div>
+      <div class="lbl">day streak</div>
+    </div>
+  </div>
+
+  <!-- Install banner (shown when installable) -->
+  <div class="install-banner hidden" id="install-banner">
+    <p>Add to Home Screen<span>Works like a native app</span></p>
+    <button class="btn-install" id="btn-install-trigger">Install</button>
+    <button class="btn-dismiss" id="btn-dismiss-install" aria-label="Dismiss">×</button>
+  </div>
+
+  <!-- Today card -->
+  <div class="today-card">
+    <div class="today-label">Today's outfit</div>
+    <div class="outfit-display" id="outfit-display">
+      <div style="padding: 12px 0; color: var(--muted); font-size: 14px; text-align: center;">
+        Tap "Get today's outfit" to begin
+      </div>
+    </div>
+    <div class="outfit-divider"></div>
+    <div class="day-num-badge"><span id="cycle-label">—</span></div>
+  </div>
+
+  <!-- Cycle progress pips -->
+  <div class="progress-row" id="progress-row"></div>
+
+  <!-- History -->
+  <div class="history-section">
+    <div class="history-label">Previous outfits</div>
+    <div class="history-list" id="history-list">
+      <div class="history-empty">No history yet</div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="bottom-bar">
+    <button class="btn-main" id="btn-today">Get today's outfit</button>
+    <button class="btn-secondary" id="btn-reset">Reset cycle</button>
+  </div>
+</div>
+
+<!-- iOS install guide -->
+<div class="ios-guide hidden" id="ios-guide">
+  <div class="ios-guide-card">
+    <h3>Add to Home Screen</h3>
+    <p>Install this app for quick access every morning, without opening a browser.</p>
+    <div class="ios-steps">
+      <div class="ios-step">
+        <div class="ios-step-num">1</div>
+        <div class="ios-step-text">Tap the <em>Share</em> button at the bottom of Safari (the box with an arrow)</div>
+      </div>
+      <div class="ios-step">
+        <div class="ios-step-num">2</div>
+        <div class="ios-step-text">Scroll down and tap <em>Add to Home Screen</em></div>
+      </div>
+      <div class="ios-step">
+        <div class="ios-step-num">3</div>
+        <div class="ios-step-text">Tap <em>Add</em> — done! Open it like any app.</div>
+      </div>
+    </div>
+    <button class="btn-close-guide" id="btn-close-guide">Got it</button>
+  </div>
+</div>
+
+<script>
+  // ── Wardrobe definition ──
+  const BOTTOMS = [
+    { id: 'navy', label: 'Navy trousers', color: '#2a3a5c', cls: '' },
+    { id: 'black', label: 'Black trousers', color: '#1c1c1c', cls: '' },
+    { id: 'jeans', label: 'Jeans', color: '#2c4a7a', cls: 'jeans' },
+  ];
+  const SHIRTS = [
+    { id: 'white', label: 'White shirt', color: '#e8e4de', cls: '' },
+    { id: 'blue', label: 'Blue shirt', color: '#5b82b0', cls: '' },
+    { id: 'tartan', label: 'Tartan shirt', color: '#8b3a3a', cls: 'tartan' },
+  ];
+
+  // Build full ordered sequence (Latin square style — no same bottom or shirt on consecutive days)
+  // 9 unique combos, arranged so adjacent days differ in both dimensions
+  const SEQUENCE = buildSequence();
+
+  function buildSequence() {
+    // All 9 combos
+    const all = [];
+    for (let b = 0; b < BOTTOMS.length; b++)
+      for (let s = 0; s < SHIRTS.length; s++)
+        all.push({ b, s });
+
+    // Arrange so no adjacent pair shares bottom OR shirt
+    // Use a deterministic greedy algorithm
+    const seq = [all[0]];
+    const remaining = all.slice(1);
+    while (remaining.length) {
+      const last = seq[seq.length - 1];
+      // Find next that differs in both
+      let idx = remaining.findIndex(c => c.b !== last.b && c.s !== last.s);
+      if (idx === -1) idx = remaining.findIndex(c => c.b !== last.b || c.s !== last.s);
+      if (idx === -1) idx = 0;
+      seq.push(remaining.splice(idx, 1)[0]);
+    }
+    return seq;
+  }
+
+  // ── State ──
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem('outfit_state');
+      if (raw) return JSON.parse(raw);
+    } catch(e) {}
+    return { cyclePos: 0, history: [], lastDate: null };
+  }
+
+  function saveState() {
+    localStorage.setItem('outfit_state', JSON.stringify(state));
+  }
+
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function formatDate(str) {
+    const d = new Date(str + 'T12:00:00');
+    return d.toLocaleDateString('en-NZ', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  function currentOutfit() {
+    const combo = SEQUENCE[state.cyclePos % 9];
+    return { bottom: BOTTOMS[combo.b], shirt: SHIRTS[combo.s] };
+  }
+
+  // ── Render ──
+  function render() {
+    // Date
+    const today = new Date();
+    document.getElementById('date-display').textContent = today.toLocaleDateString('en-NZ', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    // Streak
+    document.getElementById('streak-num').textContent = state.history.length;
+
+    // Already assigned today?
+    const alreadyToday = state.lastDate === todayStr();
+    const btn = document.getElementById('btn-today');
+
+    if (alreadyToday) {
+      // Show today's outfit (last history item)
+      const last = state.history[0];
+      renderOutfitCard(last.bottom, last.shirt);
+      btn.textContent = 'Already logged today';
+      btn.disabled = true;
+    } else {
+      renderOutfitCard(null, null);
+      btn.textContent = 'Get today\'s outfit';
+      btn.disabled = false;
+    }
+
+    // Cycle label
+    const pos = (state.cyclePos % 9) + 1;
+    document.getElementById('cycle-label').textContent = alreadyToday
+      ? `Outfit ${pos} of 9 in cycle`
+      : `Next: outfit ${(state.cyclePos % 9) + 1} of 9`;
+
+    // Progress pips
+    const row = document.getElementById('progress-row');
+    row.innerHTML = '';
+    for (let i = 0; i < 9; i++) {
+      const pip = document.createElement('div');
+      pip.className = 'pip';
+      const effectivePos = alreadyToday ? (state.cyclePos - 1 + 9) % 9 : state.cyclePos % 9;
+      if (i < effectivePos || (alreadyToday && i === effectivePos)) pip.classList.add('done');
+      else if (!alreadyToday && i === effectivePos) pip.classList.add('active');
+      row.appendChild(pip);
+    }
+
+    // History
+    renderHistory();
+  }
+
+  function swatchHTML(item, size = 'big') {
+    const cls = size === 'big' ? 'swatch' : 'mini-swatch';
+    const colorStyle = `background-color:${item.color};`;
+    const extra = item.cls ? ` ${item.cls}` : '';
+    return `<div class="${cls}${extra}" style="${colorStyle}"></div>`;
+  }
+
+  function renderOutfitCard(bottom, shirt) {
+    const el = document.getElementById('outfit-display');
+    if (!bottom || !shirt) {
+      el.innerHTML = `<div style="padding:12px 0;color:var(--muted);font-size:14px;text-align:center;">Tap below to get today's outfit</div>`;
+      return;
+    }
+    el.innerHTML = `
+      <div class="outfit-item">
+        ${swatchHTML(shirt)}
+        <div class="outfit-item-text">
+          <div class="outfit-item-name">${shirt.label}</div>
+          <div class="outfit-item-cat">Shirt</div>
+        </div>
+      </div>
+      <div class="outfit-item">
+        ${swatchHTML(bottom)}
+        <div class="outfit-item-text">
+          <div class="outfit-item-name">${bottom.label}</div>
+          <div class="outfit-item-cat">Bottoms</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderHistory() {
+    const el = document.getElementById('history-list');
+    const items = state.history.slice(0, 14); // last 14 days
+    if (!items.length) {
+      el.innerHTML = '<div class="history-empty">No history yet</div>';
+      return;
+    }
+    el.innerHTML = items.map(item => `
+      <div class="history-item">
+        <div class="history-swatches">
+          ${swatchHTML(item.shirt, 'mini')}
+          ${swatchHTML(item.bottom, 'mini')}
+        </div>
+        <div class="history-text">
+          <div class="history-outfit">${item.shirt.label} + ${item.bottom.label}</div>
+          <div class="history-date">${formatDate(item.date)}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── Actions ──
+  document.getElementById('btn-today').addEventListener('click', () => {
+    if (state.lastDate === todayStr()) return;
+    const { bottom, shirt } = currentOutfit();
+    state.history.unshift({ bottom, shirt, date: todayStr() });
+    state.lastDate = todayStr();
+    state.cyclePos = (state.cyclePos + 1);
+    saveState();
+    render();
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    if (!confirm('Reset your outfit cycle? History will be kept.')) return;
+    state.cyclePos = 0;
+    state.lastDate = null;
+    saveState();
+    render();
+  });
+
+  // ── PWA Install ──
+  let deferredPrompt = null;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isInStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  const dismissedInstall = localStorage.getItem('install_dismissed');
+
+  if (!isInStandaloneMode && !dismissedInstall) {
+    if (isIOS) {
+      setTimeout(() => document.getElementById('install-banner').classList.remove('hidden'), 1000);
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('install-banner').classList.remove('hidden');
+    });
+  }
+
+  document.getElementById('btn-install-trigger').addEventListener('click', () => {
+    if (isIOS) {
+      document.getElementById('install-banner').classList.add('hidden');
+      document.getElementById('ios-guide').classList.remove('hidden');
+    } else if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+        document.getElementById('install-banner').classList.add('hidden');
+      });
+    }
+  });
+
+  document.getElementById('btn-dismiss-install').addEventListener('click', () => {
+    localStorage.setItem('install_dismissed', '1');
+    document.getElementById('install-banner').classList.add('hidden');
+  });
+
+  document.getElementById('btn-close-guide').addEventListener('click', () => {
+    document.getElementById('ios-guide').classList.add('hidden');
+  });
+
+  // ── Service Worker ──
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  // ── Init ──
+  render();
+</script>
+</body>
+</html>
